@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tejas Dawra, software engineer</title>
+<meta name="claude:search" content="Personal portfolio of Tejas Dawra, a computer science student. Shows projects, work experience and contact links on one clean, light page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fbfcfc;--ink:#14201c;--muted:#55635e;--line:#dde4e1;--accent:#0c6a4d}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Schibsted Grotesk",system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h2{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:1.5rem}
+h3{font-size:1.1rem;line-height:1.4}
+p+p{margin-top:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.page{max-width:1100px;margin:auto;padding:0 28px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:80px}
+header{position:sticky;top:0;height:100vh;padding:88px 0 48px;display:flex;flex-direction:column}
+h1{font-size:2.6rem;line-height:1.05;letter-spacing:-.025em;margin-bottom:1rem}
+header p{color:var(--muted)}
+nav{display:flex;flex-direction:column;gap:.4rem;margin-top:2.5rem}
+nav a,.links a{color:var(--ink);text-decoration:none;width:fit-content}
+nav a:hover,.links a:hover{color:var(--accent);text-decoration:underline}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:.4rem 1.25rem}
+main{padding:88px 0 48px;max-width:660px}
+section{margin-bottom:5rem;scroll-margin-top:40px}
+.project{padding:2rem 0;border-top:1px solid var(--line)}
+.project p,.job p{color:var(--muted);margin-top:.5rem}
+.project .meta{font-size:.9rem}
+.project .go{display:flex;gap:1.25rem;margin-top:.75rem}
+.shot{display:block;margin:1.25rem 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.job{display:grid;grid-template-columns:110px 1fr;gap:1.25rem;padding:1.5rem 0;border-top:1px solid var(--line)}
+.when{color:var(--muted);font-size:.9rem;padding-top:.15rem}
+.job p{margin-top:.35rem}
+footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:1.5rem}
+@media (max-width:820px){
+ .page{display:block;padding:0 22px}
+ header{position:static;height:auto;padding:48px 0 0}
+ nav{display:none}
+ .links{margin-top:1.5rem}
+ main{padding-top:56px}
+ .job{grid-template-columns:1fr;gap:.25rem}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>Tejas Dawra</h1>
+  <p>Software engineer and computer science student at San José State, graduating December 2027.</p>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="links">
+    <a href="https://github.com/Tejasvid29">GitHub</a>
+    <a href="https://linkedin.com/in/tejasvi-dawra">LinkedIn</a>
+    <a href="mailto:tejasvi.dawra29@gmail.com">Email</a>
+    <a id="resume" href="resume.pdf" hidden>Resume</a>
+  </div>
+</header>
+<main>
+  <section id="about">
+    <p>I like working with messy data: job listings that describe the same role three different ways, wallet transactions with missing fields, AI answers that sound right and aren't. Most of my projects are about cleaning that up and checking the result.</p>
+    <p>I'm looking for software engineering internships and full-time roles. Outside of code, I love playing poker.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <article class="project">
+      <h3>LedgerLens</h3>
+      <p>A wallet tracker that pulls transactions from 6 blockchains and explains them with an AI summary. I wrote a 15-case test harness that checks every number in a summary against the source data.</p>
+      <p class="meta">TypeScript, React, Next.js, NestJS, PostgreSQL, Redis, Docker</p>
+      <a class="shot" href="https://ledger-lens-api-2psb-theta.vercel.app/demo"><img src="ledgerlens.jpg" width="786" height="470" alt="LedgerLens demo showing an AI summary of a wallet above its holdings"></a>
+      <div class="go"><a href="https://ledger-lens-api-2psb-theta.vercel.app/demo">Try the demo</a><a href="https://github.com/Tejasvid29/LedgerLens">Code</a></div>
+    </article>
+    <article class="project">
+      <h3>Jobbot</h3>
+      <p>A pipeline that collects job postings from about 400 companies on 6 hiring platforms. The interesting part is deciding when two listings are the same job while keeping similar roles apart. Filtering before the AI step cut token use by 50%.</p>
+      <p class="meta">Python, asyncio, SQLite, Groq API, Claude API, Playwright</p>
+      <div class="go"><a href="https://github.com/Tejasvid29/Job-bot">Code</a></div>
+    </article>
+    <article class="project">
+      <h3>QuestGen</h3>
+      <p>Can an automatic score tell a good reading question from a bad one? I compared 4 language models and rated 40 questions blind. An AI answer check tracked my ratings reasonably well (ρ = 0.58). ROUGE-L and BERTScore barely did. I was the only rater, so treat it as an early result.</p>
+      <p class="meta">Python, Groq API, NLTK, BERTScore</p>
+      <div class="go"><a href="https://github.com/Tejasvid29/QuestGen">Code</a></div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="job">
+      <div class="when">2024, Sept to Nov</div>
+      <div><h3>Intern, AR and Storytelling, Snap</h3><p>Built interactive Snapchat camera filters in JavaScript with Lens Studio, and studied how AR features affect online shopping.</p></div>
+    </div>
+    <div class="job">
+      <div class="when">2024, Jan to Apr</div>
+      <div><h3>Software Engineering Intern, Plena Finance</h3><p>Shipped TypeScript and NestJS services to a crypto wallet with over 100,000 accounts. Improved average response time by 40% with caching and cut peak memory use by 30%.</p></div>
+    </div>
+    <div class="job">
+      <div class="when">2026 to now</div>
+      <div><h3>Industry Lead, Responsible Computing Club</h3><p>I run the industry team at San José State, covering events and company outreach.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>The best way to reach me is <a href="mailto:tejasvi.dawra29@gmail.com">tejasvi.dawra29@gmail.com</a>. I'm in San José, California.</p>
+  </section>
+  <footer>© 2026 Tejas Dawra</footer>
+</main>
+</div>
+<script>
+fetch('resume.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&(r.headers.get('content-type')||'').includes('pdf'))document.getElementById('resume').hidden=false}).catch(()=>{});
+</script>
+</body>
+</html>
